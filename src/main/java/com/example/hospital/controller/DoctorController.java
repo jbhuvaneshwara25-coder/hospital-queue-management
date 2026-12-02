@@ -10,6 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/doctors")
+@CrossOrigin(origins="*")
 public class DoctorController {
 
     private final DoctorService doctorService;

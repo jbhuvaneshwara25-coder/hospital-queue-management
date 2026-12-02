@@ -12,6 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/queues")
+@CrossOrigin(origins="*")
 public class QueueController {
 
     private final QueueService queueService;
