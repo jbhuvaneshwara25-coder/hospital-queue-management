@@ -16,20 +16,29 @@ public class CorsConfig {
 
         CorsConfiguration config = new CorsConfiguration();
 
-        config.setAllowedOrigins(List.of(
-                "https://gregarious-compassion-production-8f1c045d.up.railway.app"
-        ));
+        // Allow frontend origin (temporary diagnostic wildcard)
+        config.setAllowedOriginPatterns(List.of("*"));
 
+        // Allow HTTP methods
         config.setAllowedMethods(List.of(
-                "GET", "POST", "PUT", "DELETE", "OPTIONS"
+                "GET",
+                "POST",
+                "PUT",
+                "DELETE",
+                "OPTIONS"
         ));
 
-        config.setAllowedHeaders(List.of(
-                "Authorization", "Content-Type"
+        // Allow request headers
+        config.setAllowedHeaders(List.of("*"));
+
+        // Allow response headers
+        config.setExposedHeaders(List.of(
+                "Authorization"
         ));
 
         config.setAllowCredentials(false);
 
+        // Register CORS configuration
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
 
